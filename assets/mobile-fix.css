@@ -1,0 +1,44 @@
+/* Phone layout fix (Dec 2026).
+   The page grids had no column size, so the widest child (the cover style
+   tabs, which never wrapped) stretched every card past the screen edge. */
+.frames,
+.editor {
+  grid-template-columns: minmax(0, 1fr);
+}
+.frames > *,
+.editor > *,
+.editor-grid > *,
+.covers-controls,
+.cover-fields > *,
+.field input {
+  min-width: 0;
+  max-width: 100%;
+}
+.field input {
+  width: 100%;
+}
+.frames-stats,
+.covers-hint {
+  overflow-wrap: anywhere;
+}
+@media (width <= 760px) {
+  .editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (width <= 640px) {
+  .covers-controls {
+    width: 100%;
+    gap: 12px;
+  }
+  .covers-controls .segmented {
+    flex-wrap: wrap;
+    width: 100%;
+    border-radius: 18px;
+  }
+  .covers-controls .segmented button {
+    flex: 1 1 auto;
+    padding: 0 10px;
+    white-space: nowrap;
+  }
+}
